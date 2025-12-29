@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
-import 'package:path/path.dart' show dirname, joinAll;
+import 'package:path/path.dart' show dirname, joinAll, isAbsolute;
 
 class Utils {
   static Future<String?> getIcon(String? assetPath) async {
@@ -16,6 +16,11 @@ class Utils {
 
     if (Platform.isMacOS) {
       return await base64Image(assetPath);
+    }
+
+    // If it's already an absolute path, use it directly
+    if (isAbsolute(assetPath)) {
+      return assetPath;
     }
 
     return joinAll([
